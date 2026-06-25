@@ -56,7 +56,7 @@ convert_album() {
   run mkdir -p "$new_dir"
 
   for ext in jpg cue; do
-    for f in "$dir"/*.$ext; do
+    for f in "$dir"/*.$ext(N); do
       [ -f "$f" ] || continue
       echo "  copy  ${f##*/}"
       run cp "$f" "$new_dir/"
