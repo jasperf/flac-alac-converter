@@ -64,12 +64,12 @@ convert_album() {
   done
 
   local total=0
-  for flac in "$dir"/*.flac; do
+  for flac in "$dir"/*.flac(N); do
     [ -f "$flac" ] && (( total++ )) || true
   done
 
   local i=0
-  for flac in "$dir"/*.flac; do
+  for flac in "$dir"/*.flac(N); do
     [ -f "$flac" ] || continue
     (( i++ )) || true
     local m4a="$new_dir/${flac##*/}"
@@ -107,7 +107,7 @@ for dir in */; do
   [[ "$dir" == *" ALA" ]] && continue
   # Only process dirs that contain at least one FLAC file
   local has_flac=0
-  for f in "$dir"/*.flac; do
+  for f in "$dir"/*.flac(N); do
     [ -f "$f" ] && has_flac=1 && break
   done
   (( has_flac )) || continue
