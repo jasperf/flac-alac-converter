@@ -9,6 +9,7 @@ FLAC and ALAC are both lossless audio formats — converting between them result
 ## Requirements
 
 - macOS
+- zsh (macOS's default shell since Catalina; the script uses zsh-only glob syntax, so it will fail if run explicitly with `bash` or `sh`)
 - [ffmpeg](https://ffmpeg.org/)
 
 ```bash
